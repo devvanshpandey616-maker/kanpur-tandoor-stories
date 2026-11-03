@@ -40,7 +40,8 @@ export function Conveyor() {
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => {
+    const ro = new ResizeObserver((entries) => {
+      const e = entries[0]; if (!e) return;
       const w = e.contentRect.width;
       setRadius(Math.max(240, Math.min(560, w * 0.48)));
     });

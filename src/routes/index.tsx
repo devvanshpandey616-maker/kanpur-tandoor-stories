@@ -120,7 +120,7 @@ function About() {
     <section id="about" className="section">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
         <div className="frame overflow-hidden">
-          <img src={dishes[6].img} alt="Kadhai Paneer at Good Food Restaurant" loading="lazy" className="aspect-[4/5] w-full object-cover" width={752} height={1000} />
+          <img src={dishes[6]!.img} alt="Kadhai Paneer at Good Food Restaurant" loading="lazy" className="aspect-[4/5] w-full object-cover" width={752} height={1000} />
         </div>
         <div>
           <SectionHead eyebrow="About us" title="A welcoming table in the heart of Juhi Kalan.">
@@ -209,8 +209,8 @@ function Gallery() {
         </div>
       </div>
       {open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={gallery[open].alt} className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 p-4" onClick={() => setOpen(null)}>
-          <img src={gallery[open].src} alt={gallery[open].alt} className="max-h-[85vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
+        <div role="dialog" aria-modal="true" aria-label={gallery[open]!.alt} className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 p-4" onClick={() => setOpen(null)}>
+          <img src={gallery[open]!.src} alt={gallery[open]!.alt} className="max-h-[85vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
           <button className="btn-line absolute right-4 top-4" onClick={() => setOpen(null)}>Close</button>
           <button className="btn-line absolute left-4 top-1/2 px-3" aria-label="Previous image" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + gallery.length) % gallery.length); }}>←</button>
           <button className="btn-line absolute right-4 top-1/2 px-3" aria-label="Next image" onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % gallery.length); }}>→</button>
@@ -251,7 +251,7 @@ function Celebrations() {
           <a href={R.phoneHref} className="btn-gold mt-8 bg-ink text-cream">Call to plan · {R.phoneDisplay}</a>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          {[dishes[4], dishes[1], dishes[2], dishes[5]].map((d, i) => (
+          {([dishes[4], dishes[1], dishes[2], dishes[5]] as typeof dishes).map((d, i) => (
             <img key={d.name} src={d.img} alt={d.name} loading="lazy" width={400} height={400} className={`aspect-square w-full rounded-full object-cover ${i % 2 ? "translate-y-8" : ""}`} />
           ))}
         </div>

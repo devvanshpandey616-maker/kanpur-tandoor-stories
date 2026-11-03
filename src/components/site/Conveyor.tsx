@@ -141,7 +141,7 @@ export function Conveyor() {
     }
   };
 
-  const dish = dishes[active];
+  const dish = dishes[active]!;
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">

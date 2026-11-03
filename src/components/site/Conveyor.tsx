@@ -43,14 +43,14 @@ export function Conveyor() {
     const ro = new ResizeObserver((entries) => {
       const e = entries[0]; if (!e) return;
       const w = e.contentRect.width;
-      setRadius(Math.max(240, Math.min(560, w * 0.48)));
+      setRadius(Math.min(520, w < 640 ? w * 0.8 : w * 0.62));
     });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
   const layout = useCallback(() => {
-    const plateSize = radius * 0.42;
+    const plateSize = radius * 0.5;
     plateRefs.current.forEach((el, i) => {
       if (!el) return;
       const a = (i - offset.current) * STEP;
@@ -180,7 +180,8 @@ export function Conveyor() {
 
       <div
         ref={stageRef}
-        className="relative order-1 h-[300px] cursor-grab touch-pan-y select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing sm:h-[400px] lg:order-2 lg:h-[480px]"
+        style={{ height: radius * 1.05 }}
+        className="relative order-1 cursor-grab touch-pan-y select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing lg:order-2"
         tabIndex={0}
         role="region"
         aria-roledescription="carousel"
@@ -199,7 +200,7 @@ export function Conveyor() {
       >
         <div className="stage-glow absolute inset-0" />
         {/* the ring centre sits below the stage */}
-        <div className="absolute left-1/2" style={{ top: `calc(100% + ${radius * 0.62}px)` }}>
+        <div className="absolute left-1/2" style={{ top: radius * 1.45 }}>
           <div className="belt absolute rounded-full" style={{ width: radius * 2, height: radius * 2, left: -radius, top: -radius }} />
           <div className="belt absolute rounded-full opacity-50" style={{ width: radius * 2.5, height: radius * 2.5, left: -radius * 1.25, top: -radius * 1.25 }} />
           {dishes.map((d, i) => (
@@ -216,7 +217,7 @@ export function Conveyor() {
             </button>
           ))}
         </div>
-        <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
+        <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
           Drag · Flick · Tap a plate
         </p>
       </div>

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import heroVideo from "@/assets/paneer_steam_loop.mp4.asset.json";
 import { useEffect, useState } from "react";
 import { Conveyor } from "@/components/site/Conveyor";
 import {
@@ -62,7 +63,20 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden px-5 pb-16 pt-28 md:pt-32">
+    <section id="top" className="relative isolate overflow-hidden px-5 pb-16 pt-28 md:pt-32">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[85vh] min-h-[560px]">
+        <video
+          className="h-full w-full object-cover opacity-60"
+          src={heroVideo.url}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-background/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
+      </div>
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
           <p className="eyebrow">North Indian Restaurant · Kanpur</p>

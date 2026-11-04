@@ -1,4 +1,6 @@
 import masalaDosa from "@/assets/masala-dosa.jpg";
+import heroVideo from "@/assets/paneer_steam_loop.mp4.asset.json";
+export const heroVideoUrl = heroVideo.url;
 import tandooriChap from "@/assets/tandoori-chap.jpg";
 import whiteSaucePasta from "@/assets/white-sauce-pasta.jpg";
 import paneerButterMasala from "@/assets/paneer-butter-masala.jpg";

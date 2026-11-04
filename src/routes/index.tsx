@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import heroVideo from "@/assets/paneer_steam_loop.mp4.asset.json";
 import { useEffect, useState } from "react";
 import { Conveyor } from "@/components/site/Conveyor";
 import {

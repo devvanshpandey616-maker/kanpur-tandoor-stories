@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroVideo from "@/assets/paneer_steam_loop.mp4.asset.json";
 import { useEffect, useState } from "react";
 import { Conveyor } from "@/components/site/Conveyor";
 import {
-  dishes, facilities, faqs, gallery, logoUrl, restaurant as R, services, testimonials,
+  dishes, facilities, faqs, gallery, heroVideoUrl, logoUrl, restaurant as R, services, testimonials,
 } from "@/lib/restaurant";
 
 export const Route = createFileRoute("/")({
@@ -67,7 +66,7 @@ function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[85vh] min-h-[560px]">
         <video
           className="h-full w-full object-cover opacity-60"
-          src={heroVideo.url}
+          src={heroVideoUrl}
           autoPlay
           muted
           loop

@@ -1,10 +1,12 @@
 import masalaDosa from "@/assets/masala-dosa.jpg";
 import heroVideo from "@/assets/paneer_steam_loop.mp4.asset.json";
 export const heroVideoUrl = heroVideo.url;
-import tandooriChap from "@/assets/tandoori-chap.jpg";
+import tandooriChapAsset from "@/assets/tandoori_chap.png.asset.json";
+const tandooriChap = tandooriChapAsset.url;
 import whiteSaucePasta from "@/assets/white-sauce-pasta.jpg";
 import paneerButterMasala from "@/assets/paneer-butter-masala.jpg";
-import shahiPaneer from "@/assets/shahi-paneer.jpg";
+import shahiPaneerAsset from "@/assets/shahi_paneer.jpg.asset.json";
+const shahiPaneer = shahiPaneerAsset.url;
 import mixVeg from "@/assets/mix-veg.jpg";
 import paneerTikka from "@/assets/paneer_tikka.jpg.asset.json";
 import kadhaiPaneer from "@/assets/KADHAI_PANEER.jpg.asset.json";
@@ -52,8 +54,13 @@ export const gallery = [
   { src: menu3.url, alt: "Good Food Restaurant menu page 3" },
   { src: menu4.url, alt: "Good Food Restaurant menu page 4" },
   { src: combo.url, alt: "Good Food Restaurant combo offers poster" },
-  { src: kadhaiPaneer.url, alt: "Kadhai Paneer served in a brass kadhai" },
+];
+
+export const dishPhotos = [
   { src: paneerTikka.url, alt: "Paneer Tikka" },
+  { src: kadhaiPaneer.url, alt: "Kadhai Paneer served in a brass kadhai" },
+  { src: shahiPaneer, alt: "Shahi Paneer" },
+  { src: tandooriChap, alt: "Tandoori Chap" },
 ];
 
 export const services = [

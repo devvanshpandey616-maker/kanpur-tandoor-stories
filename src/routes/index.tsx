@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Conveyor } from "@/components/site/Conveyor";
 import {
-  dishes, facilities, faqs, gallery, heroVideoUrl, logoUrl, restaurant as R, services, testimonials,
+  dishes, facilities, dishPhotos, faqs, gallery, heroVideoUrl, logoUrl, restaurant as R, services, testimonials,
 } from "@/lib/restaurant";
 
 export const Route = createFileRoute("/")({
@@ -197,13 +197,14 @@ function Why() {
 }
 
 function Gallery() {
+  const all = [...gallery, ...dishPhotos];
   const [open, setOpen] = useState<number | null>(null);
   useEffect(() => {
     if (open === null) return;
     const k = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") setOpen((o) => (o === null ? o : (o + 1) % gallery.length));
-      if (e.key === "ArrowLeft") setOpen((o) => (o === null ? o : (o - 1 + gallery.length) % gallery.length));
+      if (e.key === "ArrowRight") setOpen((o) => (o === null ? o : (o + 1) % all.length));
+      if (e.key === "ArrowLeft") setOpen((o) => (o === null ? o : (o - 1 + all.length) % all.length));
     };
     window.addEventListener("keydown", k);
     document.body.style.overflow = "hidden";
@@ -212,7 +213,7 @@ function Gallery() {
   return (
     <section id="gallery" className="section border-t">
       <div className="mx-auto max-w-7xl">
-        <SectionHead eyebrow="Gallery" title="Menus, offers & favourites.">Tap any image to view it full size.</SectionHead>
+        <SectionHead eyebrow="Gallery" title="Menu cards & offers.">Tap any image to view it full size.</SectionHead>
         <div className="mt-12 columns-2 gap-4 md:columns-3 lg:columns-4">
           {gallery.map((g, i) => (
             <button key={g.src} onClick={() => setOpen(i)} className="frame mb-4 block w-full overflow-hidden" aria-label={`Open ${g.alt}`}>
@@ -220,13 +221,21 @@ function Gallery() {
             </button>
           ))}
         </div>
+        <h3 className="mt-20 text-4xl text-cream md:text-5xl">Our dishes</h3>
+        <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {dishPhotos.map((g, i) => (
+            <button key={g.src} onClick={() => setOpen(gallery.length + i)} className="frame group block aspect-square overflow-hidden" aria-label={`Open ${g.alt}`}>
+              <img src={g.src} alt={g.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </button>
+          ))}
+        </div>
       </div>
       {open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={gallery[open]!.alt} className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 p-4" onClick={() => setOpen(null)}>
-          <img src={gallery[open]!.src} alt={gallery[open]!.alt} className="max-h-[85vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
+        <div role="dialog" aria-modal="true" aria-label={all[open]!.alt} className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 p-4" onClick={() => setOpen(null)}>
+          <img src={all[open]!.src} alt={all[open]!.alt} className="max-h-[85vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
           <button className="btn-line absolute right-4 top-4" onClick={() => setOpen(null)}>Close</button>
-          <button className="btn-line absolute left-4 top-1/2 px-3" aria-label="Previous image" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + gallery.length) % gallery.length); }}>←</button>
-          <button className="btn-line absolute right-4 top-1/2 px-3" aria-label="Next image" onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % gallery.length); }}>→</button>
+          <button className="btn-line absolute left-4 top-1/2 px-3" aria-label="Previous image" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + all.length) % all.length); }}>←</button>
+          <button className="btn-line absolute right-4 top-1/2 px-3" aria-label="Next image" onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % all.length); }}>→</button>
         </div>
       )}
     </section>
